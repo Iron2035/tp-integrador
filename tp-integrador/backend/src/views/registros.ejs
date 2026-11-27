@@ -1,0 +1,50 @@
+<%- include('partials/header', { titulo: 'Registros' }) %>
+<h1>Registros</h1>
+<%
+  const $ = n => '$ ' + Number(n).toLocaleString('es-AR', { minimumFractionDigits: 2 });
+  const f = d => new Date(d).toLocaleString('es-AR');
+%>
+<div class="grid-2">
+  <section>
+    <h2>10 productos más vendidos</h2>
+    <div class="tabla-wrap"><table>
+      <thead><tr><th>Producto</th><th>Categoría</th><th>Unidades</th></tr></thead>
+      <tbody><% topProductos.forEach(p => { %><tr><td><%= p.nombre %></td><td><%= p.categoria %></td><td><%= p.unidades %></td></tr><% }) %>
+      <% if (!topProductos.length) { %><tr><td colspan="3">Sin ventas todavía.</td></tr><% } %></tbody>
+    </table></div>
+  </section>
+  <section>
+    <h2>10 ventas más caras</h2>
+    <div class="tabla-wrap"><table>
+      <thead><tr><th>#</th><th>Usuario</th><th>Fecha</th><th>Total</th></tr></thead>
+      <tbody><% topVentas.forEach(v => { %><tr><td><%= v.id %></td><td><%= v.nombre_usuario %></td><td><%= f(v.fecha) %></td><td><%= $(v.precio_total) %></td></tr><% }) %>
+      <% if (!topVentas.length) { %><tr><td colspan="4">Sin ventas todavía.</td></tr><% } %></tbody>
+    </table></div>
+  </section>
+  <section>
+    <h2>Estadística: ventas por categoría</h2>
+    <div class="tabla-wrap"><table>
+      <thead><tr><th>Categoría</th><th>Unidades</th><th>Recaudado</th></tr></thead>
+      <tbody><% porCategoria.forEach(c => { %><tr><td><%= c.categoria %></td><td><%= c.unidades %></td><td><%= $(c.recaudado) %></td></tr><% }) %>
+      <% if (!porCategoria.length) { %><tr><td colspan="3">Sin datos.</td></tr><% } %></tbody>
+    </table></div>
+  </section>
+  <section>
+    <h2>Estadística: resumen general</h2>
+    <div class="tabla-wrap"><table>
+      <tbody>
+        <tr><th>Ventas realizadas</th><td><%= resumenVentas.cantidad %></td></tr>
+        <tr><th>Total facturado</th><td><%= $(resumenVentas.total) %></td></tr>
+        <tr><th>Ticket promedio</th><td><%= $(resumenVentas.promedio) %></td></tr>
+        <tr><th>Encuestas recibidas</th><td><%= resumenEncuestas.cantidad %></td></tr>
+        <tr><th>Puntuación promedio</th><td><%= Number(resumenEncuestas.promedio).toFixed(1) %> / 10</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+</div>
+<h2>Últimos inicios de sesión</h2>
+<div class="tabla-wrap"><table>
+  <thead><tr><th>Usuario (email)</th><th>Fecha</th></tr></thead>
+  <tbody><% logs.forEach(l => { %><tr><td><%= l.email %></td><td><%= f(l.fecha) %></td></tr><% }) %></tbody>
+</table></div>
+<%- include('partials/footer') %>

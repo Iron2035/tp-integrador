@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= titulo %> · <%= empresa %> Back Office</title>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+<header class="top">
+  <div class="marca">
+    <img class="logo" src="/img/favicon.svg" alt="Logo <%= empresa %>">
+    <div><strong><%= empresa %> · Back office</strong><small><%= alumnos %></small></div>
+  </div>
+  <nav>
+    <% if (admin) { %>
+      <a href="/admin/dashboard">Dashboard</a>
+      <a href="/admin/productos/nuevo">Agregar producto</a>
+      <a href="/admin/registros">Registros</a>
+      <a href="/admin/logout">Salir</a>
+    <% } else { %>
+      <a href="/admin/login">Ingresar</a>
+    <% } %>
+  </nav>
+</header>
+<main>

@@ -1,0 +1,34 @@
+<%- include('partials/header', { titulo: producto ? 'Modificar producto' : 'Alta de producto' }) %>
+<section class="panel angosto">
+  <h1><%= producto ? 'Modificar producto' : 'Agregar producto' %></h1>
+  <ul id="errores" class="error" hidden></ul>
+  <form id="form-producto" data-id="<%= producto ? producto.id : '' %>" enctype="multipart/form-data">
+    <label>Nombre <input name="nombre" required minlength="3" value="<%= producto ? producto.nombre : '' %>"></label>
+    <label>Categoría
+      <select name="categoria" required>
+        <% categorias.forEach(c => { %>
+          <option value="<%= c %>" <%= producto && producto.categoria === c ? 'selected' : '' %>><%= c %></option>
+        <% }) %>
+      </select>
+    </label>
+    <label>Precio <input type="number" name="precio" step="0.01" min="0.01" required value="<%= producto ? producto.precio : '' %>"></label>
+    <label>Imágenes (hasta 5) <%= producto ? '(dejá vacío para conservar las actuales; las nuevas se suman)' : '' %>
+      <input type="file" name="imagenes" accept="image/*" multiple <%= producto ? '' : 'required' %>>
+    </label>
+    <% if (producto && producto.imagenes.length) { %>
+      <div class="galeria-admin">
+        <% producto.imagenes.forEach((img, i) => { %>
+          <figure>
+            <img class="mini grande" src="<%= img.ruta %>" alt="Imagen <%= i + 1 %> de <%= producto.nombre %>">
+            <button class="btn btn-sm btn-peligro" type="button" data-quitar-img="<%= img.id %>" data-id-producto="<%= producto.id %>">Quitar</button>
+          </figure>
+        <% }) %>
+      </div>
+    <% } %>
+    <div class="acciones">
+      <button class="btn" type="submit"><%= producto ? 'Guardar cambios' : 'Agregar' %></button>
+      <a class="btn btn-sec" href="/admin/dashboard">Cancelar</a>
+    </div>
+  </form>
+</section>
+<%- include('partials/footer') %>

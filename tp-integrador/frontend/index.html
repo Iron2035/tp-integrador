@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bienvenida · TechZone</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+</head>
+<body>
+<header id="app-header"></header>
+<main>
+  <section class="panel">
+    <h1>Bienvenido a TechZone</h1>
+    <p>Armá tu pedido de auriculares y teclados. Para empezar, decinos tu nombre.</p>
+    <form id="form-nombre" novalidate>
+      <label>Tu nombre <input id="nombre" autocomplete="given-name" maxlength="40"><span class="msg-error" id="err"></span></label>
+      <button class="btn" type="submit">Continuar</button>
+    </form>
+  </section>
+</main>
+<script src="js/bienvenida.js"></script>
+</body>
+</html>

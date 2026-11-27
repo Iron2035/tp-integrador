@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Encuesta · TechZone</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+</head>
+<body>
+<header id="app-header"></header>
+<main>
+  <section class="panel">
+    <h1>¿Cómo fue tu experiencia?</h1>
+    <form id="form-encuesta" novalidate>
+      <label>Tu opinión <textarea name="comentario" rows="4"></textarea><span class="msg-error" data-err="comentario"></span></label>
+      <label>Email <input type="email" name="email"><span class="msg-error" data-err="email"></span></label>
+      <label class="check"><input type="checkbox" name="recomienda"> Recomendaría este servicio</label>
+      <label>Puntuación: <output id="valor">5</output> / 10 <input type="range" name="puntuacion" min="1" max="10" value="5"></label>
+      <label>Foto (opcional) <input type="file" name="imagen" accept="image/*"><span class="msg-error" data-err="imagen"></span></label>
+      <button class="btn" type="submit">Enviar encuesta</button>
+      <button class="btn-omitir" type="button" id="omitir">Omitir</button>
+    </form>
+  </section>
+</main>
+<script src="js/encuesta.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<%- include('partials/header', { titulo: 'Login' }) %>
+<section class="panel angosto">
+  <h1>Ingresar al panel</h1>
+  <% if (error) { %><p class="error"><%= error %></p><% } %>
+  <form method="POST" action="/admin/login">
+    <label>Email <input type="email" name="email" id="email" required></label>
+    <label>Contraseña <input type="password" name="password" id="password" required></label>
+    <button class="btn" type="submit">Ingresar</button>
+    <!-- Acceso rápido para testers: solo AUTOCOMPLETA, no envía el form -->
+    <button class="btn btn-sec" type="button" id="acceso-rapido">Acceso rápido</button>
+  </form>
+</section>
+<script>
+  document.getElementById('acceso-rapido').addEventListener('click', () => {
+    document.getElementById('email').value = 'admin@tp.com';
+    document.getElementById('password').value = 'admin123';
+  });
+</script>
+<%- include('partials/footer') %>

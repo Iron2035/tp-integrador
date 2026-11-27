@@ -1,0 +1,38 @@
+<%- include('partials/header', { titulo: 'Dashboard' }) %>
+<div class="barra">
+  <h1>Productos</h1>
+  <div class="acciones">
+    <a class="btn" href="/admin/productos/nuevo">Agregar producto</a>
+    <a class="btn btn-sec" href="/api/ventas/excel">Descargar ventas (Excel)</a>
+    <a class="btn btn-sec" href="/api/encuestas/excel">Descargar encuestas (Excel)</a>
+  </div>
+</div>
+
+<% categorias.forEach(cat => { %>
+  <h2><%= cat %></h2>
+  <div class="tabla-wrap">
+    <table>
+      <thead><tr><th>Imagen</th><th>Nombre</th><th>Precio</th><th>Estado</th><th>Acciones</th></tr></thead>
+      <tbody>
+      <% (porCategoria[cat] || []).forEach(p => { %>
+        <tr class="<%= p.activo ? '' : 'inactivo' %>">
+          <td><% if (p.imagenes.length) { %><img class="mini" src="<%= p.imagenes[0].ruta %>" alt="<%= p.nombre %>"><% } %></td>
+          <td><%= p.nombre %></td>
+          <td>$ <%= Number(p.precio).toLocaleString('es-AR', { minimumFractionDigits: 2 }) %></td>
+          <td><%= p.activo ? 'Activo' : 'Inactivo' %></td>
+          <td class="acciones">
+            <a class="btn btn-sm" href="/admin/productos/<%= p.id %>/editar">Editar</a>
+            <% if (p.activo) { %>
+              <button class="btn btn-sm btn-peligro" data-accion="eliminar" data-id="<%= p.id %>" data-nombre="<%= p.nombre %>">Eliminar</button>
+            <% } else { %>
+              <button class="btn btn-sm btn-sec" data-accion="activar" data-id="<%= p.id %>" data-nombre="<%= p.nombre %>">Activar</button>
+            <% } %>
+          </td>
+        </tr>
+      <% }) %>
+      <% if (!(porCategoria[cat] || []).length) { %><tr><td colspan="5">Todavía no hay productos en esta categoría.</td></tr><% } %>
+      </tbody>
+    </table>
+  </div>
+<% }) %>
+<%- include('partials/footer') %>

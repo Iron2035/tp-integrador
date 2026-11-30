@@ -22,17 +22,33 @@ document.querySelectorAll('[data-accion]').forEach(btn => btn.addEventListener('
   r.ok ? location.reload() : alert('No se pudo completar la acción');
 }));
 
-// Formulario de alta / modificación: se envía con fetch (para poder usar PUT y subir la imagen)
+// Formulario de alta / modificación: se envía con fetch (para poder usar PUT y subir las imágenes)
 const form = document.getElementById('form-producto');
-if (form) form.addEventListener('submit', async e => {
-  e.preventDefault();
-  const id = form.dataset.id;
-  const r = await fetch(id ? `/api/productos/${id}` : '/api/productos', {
-    method: id ? 'PUT' : 'POST', body: new FormData(form)   // multipart -> lo procesa multer
-  });
-  const data = await r.json();
-  if (data.ok) return (location.href = '/admin/dashboard');
+if (form) {
   const ul = document.getElementById('errores');
-  ul.innerHTML = ''; (data.errores || []).forEach(m => { const li = document.createElement('li'); li.textContent = m; ul.appendChild(li); });
-  ul.hidden = false;
-});
+  const mostrarErrores = lista => {
+    ul.innerHTML = ''; lista.forEach(m => { const li = document.createElement('li'); li.textContent = m; ul.appendChild(li); });
+    ul.hidden = false;
+  };
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (form.elements.imagenes.files.length > 5) return mostrarErrores(['Podés subir hasta 5 imágenes por vez.']);
+    const id = form.dataset.id;
+    const r = await fetch(id ? `/api/productos/${id}` : '/api/productos', {
+      method: id ? 'PUT' : 'POST', body: new FormData(form)   // multipart -> lo procesa multer
+    });
+    const data = await r.json();
+    if (data.ok) return (location.href = '/admin/dashboard');
+    mostrarErrores(data.errores || []);
+  });
+
+  // Edición: quitar una imagen suelta del producto (DELETE /api/productos/:id/imagenes/:idImagen)
+  form.querySelectorAll('[data-quitar-img]').forEach(btn => btn.addEventListener('click', async () => {
+    if (!await confirmar('¿Quitar esta imagen del producto?')) return;
+    const r = await fetch(`/api/productos/${btn.dataset.idProducto}/imagenes/${btn.dataset.quitarImg}`, { method: 'DELETE' });
+    const data = await r.json();
+    if (data.ok) return btn.closest('figure').remove();
+    mostrarErrores(data.errores || ['No se pudo quitar la imagen']);
+  }));
+}

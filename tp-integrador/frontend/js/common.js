@@ -20,7 +20,7 @@ const getCarrito = () => JSON.parse(sessionStorage.getItem('carrito') || '[]');
 const setCarrito = c => { sessionStorage.setItem('carrito', JSON.stringify(c)); actualizarContador(); };
 function agregarAlCarrito(p) {
   const c = getCarrito(), it = c.find(i => i.id === p.id);
-  if (it) it.cantidad++; else c.push({ id: p.id, nombre: p.nombre, precio: Number(p.precio), imagen: p.imagen, cantidad: 1 });
+  if (it) it.cantidad++; else c.push({ id: p.id, nombre: p.nombre, precio: Number(p.precio), imagen: portada(p), cantidad: 1 });
   setCarrito(c);
 }
 function quitarUnidad(id) {
@@ -37,7 +37,10 @@ function actualizarContador() {
 }
 
 /* ===== Helpers ===== */
-const urlImagen = img => (img.startsWith('http') ? img : BASE_URL + img);
+const SIN_IMAGEN = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300'><rect width='100%25' height='100%25' fill='%23d5dde5'/></svg>";
+const urlImagen = img => (/^(https?:|data:)/.test(img) ? img : BASE_URL + img);
+// Portada = primera imagen del producto (en el carrito el item guarda directamente "imagen")
+const portada = p => (p.imagenes && p.imagenes.length ? p.imagenes[0].ruta : (p.imagen || SIN_IMAGEN));
 const formatoPrecio = n => '$ ' + Number(n).toLocaleString('es-AR', { minimumFractionDigits: 2 });
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 

@@ -14,7 +14,8 @@ async function cargar() {
     const d = await r.json();
     cache = {}; d.productos.forEach(p => (cache[p.id] = p));
     renderGrilla(d.productos); renderPaginacion(d.pagina, d.paginas);
-  } catch {
+  } catch (err) {
+    console.error(err);
     $('#grilla').innerHTML = '<p class="error">No se pudo conectar con el servidor. Verificá que el backend esté encendido.</p>';
   }
 }
@@ -23,7 +24,7 @@ function renderGrilla(ps) {
   if (!ps.length) { $('#grilla').innerHTML = '<p>No hay productos disponibles en esta categoría.</p>'; return; }
   $('#grilla').innerHTML = ps.map(p => `
     <article class="card">
-      <img src="${urlImagen(p.imagen)}" alt="${esc(p.nombre)}">
+      <img src="${urlImagen(portada(p))}" alt="${esc(p.nombre)}">
       <div class="card-body">
         <span class="badge">${esc(p.categoria)}</span>
         <h3>${esc(p.nombre)}</h3>

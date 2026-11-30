@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 27-11-2026 a las 03:05:42
+-- Tiempo de generación: 30-11-2026 a las 20:09:57
 -- Versión del servidor: 10.11.19-MariaDB
 -- Versión de PHP: 8.4.28
 
@@ -118,7 +118,7 @@ CREATE TABLE `usuarios` (
 --
 
 INSERT INTO `usuarios` (`id`, `nombre`, `email`, `password`, `es_admin`) VALUES
-(1, 'Admin', 'admin@tp.com', '$2b$10$MXGoi4jLXUHNc/rDvGVcm.mSCR.9aUQ1hQ3VIq8j4Gxui.LarwYTm', 1);
+(1, 'Admin', 'admin@tp.com', '$2b$10$wG5z57fr/7ds4zodKKfYt.FkClStl0EHLFowT3C3n13dzTBwldRH6', 1);
 
 -- --------------------------------------------------------
 
